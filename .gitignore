@@ -1,0 +1,7 @@
+# Az npm install hozza létre, nem kell feltölteni (kb. 300 MB)
+node_modules/
+
+# Naplófájlok és rendszerfájlok
+*.log
+.DS_Store
+Thumbs.db

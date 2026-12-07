@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SzoftikChat</title>
+  <!-- Bootstrap: kész stílusok gombokhoz, űrlapokhoz (internetről töltjük be) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <!-- Saját stílusaink -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>💬 SzoftikChat</h1>
+
+    <!-- Ide írjuk ki a hibákat. A "hidden" miatt alapból nem látszik. -->
+    <div id="error" class="alert alert-danger" hidden></div>
+
+    <!-- ===== Belépés / regisztráció ===== -->
+    <section id="auth-view" class="card p-4">
+      <label for="name" class="form-label">Név (csak regisztrációhoz)</label>
+      <input id="name" class="form-control mb-3" maxlength="30">
+
+      <label for="email" class="form-label">E-mail-cím</label>
+      <input id="email" type="email" class="form-control mb-3">
+
+      <label for="password" class="form-label">Jelszó (legalább 6 karakter)</label>
+      <input id="password" type="password" class="form-control mb-4">
+
+      <button id="login" class="btn btn-primary mb-2">Bejelentkezés</button>
+      <button id="register" class="btn btn-outline-primary">Regisztráció</button>
+    </section>
+
+    <!-- ===== Chat ===== -->
+    <section id="chat-view" class="card" hidden>
+      <div class="chat-header">
+        <span id="welcome"></span>
+        <button id="logout" class="btn btn-outline-secondary btn-sm">Kijelentkezés</button>
+      </div>
+
+      <!-- Ide kerülnek az üzenetek (az app.js tölti fel) -->
+      <div id="messages"></div>
+
+      <form id="message-form" class="composer">
+        <input id="message" class="form-control" maxlength="1000" placeholder="Írj egy üzenetet..." autocomplete="off">
+        <button class="btn btn-primary">Küldés</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- A Firebase betöltése az internetről: alap, bejelentkezés, adatbázis -->
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-database-compat.js"></script>
+  <!-- A saját programunk (a Firebase után kell betölteni!) -->
+  <script src="app.js"></script>
+</body>
+</html>

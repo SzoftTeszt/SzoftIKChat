@@ -1,0 +1,13 @@
+{
+  "name": "szoftikchat",
+  "version": "1.0.0",
+  "description": "Egyszerű Firebase chat – böngészőben és Electronban",
+  "private": true,
+  "main": "electron.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}
